@@ -1,10 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
+// User site served from the domain root (charuhas10.github.io).
 export default defineConfig({
   base: "/",
   plugins: [react()],
+  // three.js is lazy-loaded in its own chunk (~530 kB min / ~133 kB gzip) after first paint.
+  build: { chunkSizeWarningLimit: 600 },
+  test: { environment: "node" },
 });
-
-// process.env.NODE_ENV === "production" ? "/charuhas10.github.io/" : "/",

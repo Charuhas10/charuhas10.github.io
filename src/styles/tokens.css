@@ -1,0 +1,68 @@
+/* ============================================================
+   Design tokens: the ONLY place colours, type and z-indices live.
+   Palette: warm paper desktop, cobalt wireframe, ember accent,
+   amber-phosphor boot screen, warm-grey Win95 chrome.
+   Text/background pairs below all meet WCAG AA (≥ 4.5:1).
+   ============================================================ */
+
+:root {
+  /* Desktop */
+  --desk-bg: #efebe3;
+  --grid: #2b50e8;            /* cobalt: wireframe, headings, title bars */
+  --grid-2: #5f7cff;          /* lighter cobalt for gradients */
+  --grid-soft: rgba(43, 80, 232, 0.18);
+  --ink: #1d1b18;
+  --ink-muted: #4f4a42;
+  --accent: #b8390a;          /* ember: hover/selection, small labels */
+  --accent-bright: #ff7a3d;   /* decorative only (dots, markers) */
+  --highlight: #ffdf8a;
+
+  /* Win95 chrome (warm greys) */
+  --chrome: #d6d2ca;
+  --chrome-light: #ebe7df;
+  --chrome-hi: #ffffff;
+  --chrome-lo: #8a857c;
+  --chrome-dark: #2b2926;
+  --window-bg: #faf8f4;
+  --card-bg: #ffffff;
+  --title-active: var(--grid);
+  --title-inactive: #bdb8ae;
+  --title-ink: #ffffff;
+  --title-ink-inactive: #26231f;
+  --icon-fill: #ffffff;
+  --icon-label-bg: rgba(239, 235, 227, 0.88);
+  --shadow-hard: 6px 6px 0 rgba(29, 27, 24, 0.18);
+
+  /* Boot (amber phosphor BIOS) */
+  --boot-bg: #0b0b0f;
+  --boot-ink: #ffb547;
+  --boot-title: #9fb2ff;
+  --boot-rule: #ff7a3d;
+  --terminal-bg: #111116;
+  --terminal-ink: #ffcf85;
+  --terminal-dim: #b79a6a;
+  --terminal-accent: #9fb2ff;
+
+  /* Type */
+  --font-pixel: "VT323", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-sm: 1.05rem;
+  --fs-base: 1.25rem;
+  --fs-lg: 1.6rem;
+  --fs-xl: 2.4rem;
+
+  /* Bevels */
+  --bevel-out: inset -1px -1px 0 var(--chrome-dark), inset 1px 1px 0 var(--chrome-hi),
+    inset -2px -2px 0 var(--chrome-lo);
+  --bevel-in: inset 1px 1px 0 var(--chrome-dark), inset -1px -1px 0 var(--chrome-hi),
+    inset 2px 2px 0 var(--chrome-lo);
+
+  /* Layers */
+  --z-backdrop: 0;
+  --z-icons: 1;
+  --z-windows: 10;
+  --z-taskbar: 40;
+  --z-menu: 45;
+  --z-boot: 50;
+
+  --ease-snap: steps(4, end);
+}

@@ -1,0 +1,68 @@
+/* Terminal window. Depends on tokens.css. */
+
+.term {
+  height: 100%;
+  background: var(--terminal-bg);
+  color: var(--terminal-ink);
+  cursor: text;
+}
+
+.term__screen {
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+  font-size: var(--fs-base);
+  line-height: 1.3;
+  scrollbar-color: var(--terminal-dim) var(--terminal-bg);
+}
+
+.term__line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term__line--dim {
+  color: var(--terminal-dim);
+}
+
+.term__entry {
+  margin-bottom: 6px;
+}
+
+.term__prompt {
+  color: var(--terminal-accent);
+  white-space: nowrap;
+}
+
+.term__link {
+  color: var(--terminal-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.term__link:hover,
+.term__link:focus-visible {
+  color: var(--terminal-accent);
+}
+
+.term__input-row {
+  display: flex;
+  gap: 0.5em;
+}
+
+.term__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  caret-color: var(--terminal-ink);
+}
+
+.term ::selection {
+  background: var(--terminal-ink);
+  color: var(--terminal-bg);
+}
