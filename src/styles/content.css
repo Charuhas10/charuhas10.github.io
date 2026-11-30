@@ -1,0 +1,346 @@
+/* Shared content styles for every window (DRY: one set of primitives). */
+
+.doc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 24px;
+}
+
+.doc--center {
+  align-items: center;
+  text-align: center;
+}
+
+.doc__tag {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.doc__title {
+  font-size: var(--fs-xl);
+  font-weight: normal;
+  line-height: 1;
+  color: var(--grid);
+  text-shadow: 2px 2px 0 var(--grid-soft);
+}
+
+.doc__lead {
+  color: var(--ink-muted);
+}
+
+.doc__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 60ch;
+}
+
+.doc__fine {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+
+.highlight {
+  padding: 0 3px;
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* Reveal once on open (staggered via --i). */
+.stagger > * {
+  animation: reveal 260ms var(--ease-snap) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * {
+    animation: none;
+  }
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 12px 14px;
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--grid);
+  text-decoration: none;
+}
+
+.card--link {
+  color: inherit;
+  transition: transform 80ms var(--ease-snap), box-shadow 80ms var(--ease-snap);
+}
+
+.card--link:hover,
+.card--link:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.card__title {
+  font-size: var(--fs-lg);
+  font-weight: normal;
+  line-height: 1.05;
+  color: var(--grid);
+}
+
+.card__links {
+  display: flex;
+  gap: 10px;
+}
+
+.card__excerpt {
+  flex: 1;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--grid);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-muted);
+}
+
+.bullets li,
+.dash-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.bullets li::before {
+  content: ">";
+  position: absolute;
+  left: 2px;
+  color: var(--grid);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.chip {
+  padding: 0 8px;
+  font-size: var(--fs-sm);
+  color: var(--grid);
+  border: 1px solid var(--grid);
+  background: var(--desk-bg);
+}
+
+/* ── Timeline (Experience) ───────────────────────────────── */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 2px dashed var(--grid);
+  margin-left: 6px;
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 18px;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent-bright);
+  border: 2px solid var(--ink);
+}
+
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.timeline__role {
+  color: var(--ink);
+}
+
+.timeline__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 768px) {
+  .timeline__meta {
+    align-items: flex-start;
+  }
+}
+
+.badge {
+  margin-top: 2px;
+  padding: 0 6px;
+  font-size: var(--fs-sm);
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.badge:hover {
+  background: var(--grid);
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.actions,
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--chrome);
+  box-shadow: var(--bevel-out);
+  --icon-fill: #fff;
+}
+
+.btn:active {
+  box-shadow: var(--bevel-in);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: #fff;
+  background: var(--accent);
+  --icon-fill: var(--accent);
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--grid);
+  --icon-fill: var(--grid);
+}
+
+.btn--icon {
+  padding: 8px;
+  font-size: 1.5rem;
+}
+
+/* ── Lists ───────────────────────────────────────────────── */
+
+.dash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--grid);
+}
+
+/* ── Skills ──────────────────────────────────────────────── */
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-group__label {
+  font-size: var(--fs-base);
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--chrome-lo);
+  box-shadow: 2px 2px 0 var(--grid-soft);
+  text-align: center;
+}
+
+.skill__icon {
+  display: grid;
+  place-items: center;
+  height: 36px;
+}
+
+.skill__icon img {
+  width: auto;
+  max-width: 48px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.skill__name {
+  font-size: var(--fs-sm);
+  line-height: 1.05;
+}

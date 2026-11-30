@@ -1,0 +1,202 @@
+/* Taskbar, start menu, clock. Depends on tokens.css. */
+
+.taskbar {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: var(--z-taskbar);
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: calc(var(--taskbar-h) + env(safe-area-inset-bottom, 0px));
+  padding: 3px 3px calc(3px + env(safe-area-inset-bottom, 0px));
+  background: var(--chrome);
+  border-top: 1px solid var(--chrome-hi);
+  box-shadow: 0 -1px 0 var(--chrome-lo);
+  color: var(--ink);
+  font-size: var(--fs-base);
+}
+
+.taskbar__btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--bevel-out);
+  color: var(--ink);
+  --icon-fill: #fff;
+}
+
+.taskbar__btn:hover,
+.taskbar__btn:focus-visible {
+  color: #fff;
+  background: var(--accent);
+  --icon-fill: var(--accent);
+}
+
+.taskbar__btn.is-active {
+  box-shadow: var(--bevel-in);
+  background: repeating-conic-gradient(var(--chrome) 0 25%, var(--chrome-light) 0 50%) 0 0 / 2px 2px;
+}
+
+.taskbar__btn.is-active:hover,
+.taskbar__btn.is-active:focus-visible {
+  background: var(--accent);
+}
+
+.taskbar__menu {
+  font-size: var(--fs-lg);
+  letter-spacing: 0.04em;
+}
+
+.taskbar__tasks {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskbar__tasks li {
+  display: flex;
+}
+
+.taskbar__task {
+  max-width: 180px;
+}
+
+.taskbar__task span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar__icon-link {
+  margin-left: auto;
+  padding: 0 8px;
+}
+
+.taskbar__clock {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  box-shadow: var(--bevel-in);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ── Start menu ──────────────────────────────────────────── */
+
+.start-menu {
+  position: absolute;
+  left: 3px;
+  bottom: calc(100% + 2px);
+  z-index: var(--z-menu);
+  display: flex;
+  min-width: 250px;
+  padding: 3px;
+  background: var(--chrome);
+  box-shadow: var(--bevel-out), var(--shadow-hard);
+  animation: menu-open 120ms var(--ease-snap);
+}
+
+.start-menu__banner {
+  display: flex;
+  align-items: flex-end;
+  width: 30px;
+  padding: 8px 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: linear-gradient(to top, var(--title-active), var(--grid-2));
+  color: #fff;
+  font-size: var(--fs-lg);
+  letter-spacing: 0.1em;
+}
+
+.start-menu__banner b {
+  margin-top: 0.4em;
+  font-weight: normal;
+  color: var(--highlight);
+}
+
+.start-menu__items {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.start-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 8px;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--fs-lg);
+  line-height: 1;
+  --icon-fill: #fff;
+}
+
+.start-menu__item svg {
+  color: var(--grid);
+}
+
+.start-menu__item:hover,
+.start-menu__item:focus {
+  outline: none;
+  color: #fff;
+  background: var(--accent);
+  --icon-fill: var(--accent);
+}
+
+.start-menu__item:hover svg,
+.start-menu__item:focus svg {
+  color: #fff;
+}
+
+.start-menu__x {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  color: var(--grid);
+}
+
+.start-menu__item:hover .start-menu__x,
+.start-menu__item:focus .start-menu__x {
+  color: #fff;
+}
+
+.start-menu__sep {
+  margin: 4px 6px;
+  border: 0;
+  border-top: 1px solid var(--chrome-lo);
+  border-bottom: 1px solid var(--chrome-hi);
+}
+
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 768px) {
+  .taskbar__task span {
+    display: none;
+  }
+
+  .taskbar__clock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-menu {
+    animation: none;
+  }
+}

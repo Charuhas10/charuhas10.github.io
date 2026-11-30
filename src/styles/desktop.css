@@ -1,0 +1,317 @@
+/* Desktop: backdrop, icons, windows. Depends on tokens.css. */
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--desk-bg);
+}
+
+.desktop__surface {
+  position: absolute;
+  inset: 0 0 var(--taskbar-h) 0;
+}
+
+/* ── Backdrop ─────────────────────────────────────────────── */
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 var(--taskbar-h) 0;
+  z-index: var(--z-backdrop);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* CSS fallback: two tilted grid planes + text logo */
+.backdrop--fallback {
+  perspective: 300px;
+}
+
+.backdrop__plane {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 60%;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
+}
+
+.backdrop__plane--floor {
+  bottom: -10%;
+  transform-origin: top;
+  transform: rotateX(72deg);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+
+.backdrop__plane--ceiling {
+  top: -10%;
+  transform-origin: bottom;
+  transform: rotateX(-72deg);
+  mask-image: linear-gradient(to top, transparent, #000 60%);
+}
+
+.backdrop__logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--grid);
+}
+
+.backdrop__logo-text {
+  font-size: clamp(3rem, 12vw, 8rem);
+  line-height: 0.9;
+  -webkit-text-stroke: 2px var(--grid);
+  color: var(--desk-bg);
+  text-shadow: 4px 4px 0 var(--grid), 8px 8px 0 var(--grid-soft);
+}
+
+.backdrop__logo-tag {
+  padding: 0 12px;
+  border: 2px solid var(--grid);
+  font-size: var(--fs-lg);
+  background: var(--desk-bg);
+}
+
+/* ── Desktop icons ────────────────────────────────────────── */
+
+.desk-icons {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: var(--z-icons);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 14px;
+}
+
+.desk-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 92px;
+  padding: 6px 4px;
+  color: var(--grid);
+  --icon-fill: #fff;
+  user-select: none;
+}
+
+.desk-icon__glyph svg {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.12));
+}
+
+.desk-icon__label {
+  padding: 0 4px;
+  font-size: var(--fs-base);
+  line-height: 1.1;
+  color: var(--ink);
+  background: var(--icon-label-bg);
+}
+
+.desk-icon:hover .desk-icon__glyph,
+.desk-icon:focus-visible .desk-icon__glyph {
+  color: var(--accent);
+}
+
+.desk-icon:hover .desk-icon__label,
+.desk-icon:focus-visible .desk-icon__label {
+  color: #fff;
+  background: var(--accent);
+}
+
+.desk-icon:active .desk-icon__glyph {
+  transform: translate(1px, 1px);
+}
+
+.desk-icon__dot {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 2px var(--desk-bg);
+}
+
+/* ── Windows ──────────────────────────────────────────────── */
+
+.windows {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-windows);
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  background: var(--chrome);
+  box-shadow: var(--bevel-out), var(--shadow-hard);
+  pointer-events: auto;
+  animation: window-open 140ms var(--ease-snap);
+}
+
+.window:focus {
+  outline: none;
+}
+
+.window__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 3px 0 6px;
+  background: var(--title-inactive);
+  color: var(--title-ink-inactive);
+  --icon-fill: var(--title-inactive);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.window--focused .window__titlebar {
+  background: linear-gradient(90deg, var(--title-active), var(--grid-2));
+  color: var(--title-ink);
+  --icon-fill: var(--title-active);
+}
+
+.window__icon {
+  flex: none;
+}
+
+.window__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-base);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.window__controls {
+  display: flex;
+  gap: 3px;
+}
+
+.window__btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--chrome);
+  box-shadow: var(--bevel-out);
+}
+
+.window__btn:active {
+  box-shadow: var(--bevel-in);
+}
+
+.window__btn:hover,
+.window__btn:focus-visible {
+  color: #fff;
+  background: var(--accent);
+}
+
+.window__body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 3px;
+  overflow: auto;
+  background: var(--window-bg);
+  box-shadow: var(--bevel-in);
+  scrollbar-color: var(--grid) var(--chrome);
+}
+
+.window-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 120px;
+  color: var(--ink-muted);
+}
+
+.window__resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background:
+    linear-gradient(135deg, transparent 0 55%, var(--chrome-lo) 55% 62%, transparent 62% 72%,
+      var(--chrome-lo) 72% 79%, transparent 79%);
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* ── Mobile ───────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .desk-icons {
+    inset: 0 0 auto 0;
+    flex-direction: row;
+    justify-content: center;
+    padding: 12px 8px;
+  }
+
+  .desk-icon {
+    width: 84px;
+  }
+
+  .windows--mobile .window {
+    inset: 6px;
+    width: auto;
+    height: auto;
+  }
+
+  .window__titlebar {
+    cursor: default;
+    height: 34px;
+  }
+
+  .window__btn {
+    width: 30px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
+}

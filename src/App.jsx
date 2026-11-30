@@ -1,25 +1,35 @@
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
-import Press from "./components/Press";
-import ResumeSection from "./components/ResumeSection";
-import Skills from "./components/Skills";
-import Work from "./components/Work";
+import { useCallback, useState } from "react";
+import { PanelProvider } from "./shell/panelManager/PanelContext.jsx";
+import DesktopShell from "./shell/DesktopShell.jsx";
+import BootScreen from "./shell/BootScreen.jsx";
 
+const BOOT_KEY = "portfolio:boot-seen";
+
+function readBootSeen() {
+  try {
+    return sessionStorage.getItem(BOOT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Boot once per tab session, then hand over to the desktop (mounted underneath meanwhile). */
 export default function App() {
+  const [booted, setBooted] = useState(readBootSeen);
+
+  const handleBootDone = useCallback(() => {
+    try {
+      sessionStorage.setItem(BOOT_KEY, "1");
+    } catch {
+      // Storage unavailable (private mode / disabled) — boot simply shows again next time.
+    }
+    setBooted(true);
+  }, []);
+
   return (
-    <div>
-      <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Press />
-      <Skills />
-      <Work />
-      <ResumeSection />
-      <Footer />
-    </div>
+    <PanelProvider>
+      <DesktopShell booted={booted} />
+      {!booted && <BootScreen onDone={handleBootDone} />}
+    </PanelProvider>
   );
 }
