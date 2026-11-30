@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BIUEfZIL.js";var t=e();function n({href:e,children:n,...r}){return(0,t.jsx)(`a`,{href:e,target:`_blank`,rel:`noopener noreferrer`,...r,children:n})}export{n as t};
